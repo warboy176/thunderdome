@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THUNDERDOME — a self-hosted, graded pentest range</title>
+<meta name="description" content="A self-hosted, graded pentest range: recon -&gt; exploit -&gt; privesc -&gt; loot. Two boxes, three flags, one command. Built by Warboy (Network of Valhalla).">
+<link rel="canonical" href="https://warboy176.github.io/thunderdome/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="warboy176">
+<meta name="keywords" content="ctf, cybersecurity, docker-compose, offensive-security, penetration-testing, pentest-lab, privilege-escalation, python, security-training, vulnerable-by-design">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="warboy176 projects">
+<meta property="og:title" content="THUNDERDOME — a self-hosted, graded pentest range">
+<meta property="og:description" content="A self-hosted, graded pentest range: recon -&gt; exploit -&gt; privesc -&gt; loot. Two boxes, three flags, one command. Built by Warboy (Network of Valhalla).">
+<meta property="og:url" content="https://warboy176.github.io/thunderdome/">
+<meta property="og:image" content="https://warboy176.github.io/thunderdome/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THUNDERDOME — a self-hosted, graded pentest range">
+<meta name="twitter:description" content="A self-hosted, graded pentest range: recon -&gt; exploit -&gt; privesc -&gt; loot. Two boxes, three flags, one command. Built by Warboy (Network of Valhalla).">
+<meta name="twitter:image" content="https://warboy176.github.io/thunderdome/banner.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "thunderdome", "description": "A self-hosted, graded pentest range: recon -> exploit -> privesc -> loot. Two boxes, three flags, one command. Built by Warboy (Network of Valhalla).", "url": "https://warboy176.github.io/thunderdome/", "codeRepository": "https://github.com/warboy176/thunderdome", "author": {"@type": "Person", "name": "warboy176", "url": "https://github.com/warboy176"}, "keywords": "ctf, cybersecurity, docker-compose, offensive-security, penetration-testing, pentest-lab, privilege-escalation, python, security-training, vulnerable-by-design", "image": "https://warboy176.github.io/thunderdome/banner.png"}</script>
+<style>:root{--bg:#fbfbfa;--fg:#1d2125;--muted:#5b636b;--line:#e3e5e8;--card:#ffffff;--accent:#1f6f5c;--code:#f2f3f4}
+@media (prefers-color-scheme: dark){:root{--bg:#121416;--fg:#e6e8ea;--muted:#a2a9b0;--line:#2a2f34;--card:#1a1d20;--accent:#6fd3b8;--code:#1e2226}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top nav{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav a{text-decoration:none}
+.top nav span{color:var(--muted);font-weight:500}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin:0 0 10px}
+.lede{font-size:1.12rem;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.readme{margin-top:26px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+.readme img{max-width:100%;height:auto}
+.readme h2{margin-top:2em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+.readme pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+.readme code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.9em}.readme pre code{padding:0;background:none}
+.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.readme th,.readme td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.readme blockquote{margin:0;padding:0 14px;border-left:4px solid var(--line);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 16px;text-align:center;color:var(--muted);font-size:.92rem}
+footer a{margin:0 6px}</style>
+</head>
+<body>
+<header class="top"><nav><a href="https://warboy176.github.io/">warboy176</a> <span>/ thunderdome</span></nav><a class="btn" href="https://github.com/warboy176/thunderdome">GitHub</a></header>
+<main>
+<section class="hero">
+<h1>THUNDERDOME — a self-hosted, graded pentest range</h1>
+<p class="lede">A self-hosted, graded pentest range: recon -&gt; exploit -&gt; privesc -&gt; loot. Two boxes, three flags, one command. Built by Warboy (Network of Valhalla).</p>
+<p><a class="btn primary" href="https://github.com/warboy176/thunderdome">View the source on GitHub</a><a class="btn" href="https://warboy176.github.io/">All warboy176 projects</a></p>
+</section>
+<article class="readme">
+<p><img alt="THUNDERDOME — Network of Valhalla" src="banner.png"></p>
+
+<p><em>Two boxes enter. One flag leaves.</em></p>
+<p>THUNDERDOME is a small, <strong>always-solvable, fully isolated</strong> practice range for the
+offensive security <strong>kill chain</strong> — recon → enumerate → exploit → privesc → loot.
+Every box has a capturable flag, so you get a clean, honest signal of progress:
+flags captured = skill gained. Spin it up with one command, attack it from your
+own machine, and grade yourself. Built by <strong>Warboy (Network of Valhalla)</strong>.</p>
+<p>This is the <strong>free base range</strong>. A paid <strong>Advanced Pack</strong> (Active Directory attack
+path, chained privilege escalation, custom-exploit boxes) lives on the
+<a href="https://www.patreon.com/warboy176">Warboy Patreon</a>.</p>
+<hr>
+<h2>⚠️ Authorized use only</h2>
+<p>These boxes are <strong>deliberately vulnerable</strong>. They exist to be attacked <strong>by you,
+on your own machine, for learning</strong>. The compose file binds everything to
+<code>127.0.0.1</code> for that reason — <strong>keep it that way and never expose these services
+to a real network.</strong> You are responsible for using the skills you build here only
+against systems you own or are explicitly authorized to test. Warboy is not
+responsible for any other use.</p>
+<hr>
+<h2>Quick start</h2>
+<pre><code class="language-bash">git clone https://github.com/warboy176/thunderdome
+cd thunderdome
+docker compose up -d --build        # stands up the range (localhost only)
+</code></pre>
+<p>That's it — the range is live on your loopback:</p>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th>Service</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>td-web</code></td>
+<td>vulnerable web app</td>
+<td>http://127.0.0.1:8080</td>
+</tr>
+<tr>
+<td><code>td-service</code></td>
+<td>unauthenticated Redis</td>
+<td><code>127.0.0.1:6379</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tear it down with <code>docker compose down</code>.</p>
+<hr>
+<h2>The range</h2>
+<p>Three flags, format <code>THD{...}</code>. Work the kill chain — don't read the source to
+cheat yourself (the flags are hidden anyway). Hints, not solutions:</p>
+<ol>
+<li>
+<p><strong>Foothold — <code>td-web</code> (web → user flag).</strong>
+   The "NetTools" page runs a connectivity check on a host <em>you</em> supply. The input
+   goes somewhere it shouldn't. Get a shell as the <code>td</code> user and read their flag.</p>
+</li>
+<li>
+<p><strong>Root — <code>td-web</code> (privilege escalation → root flag).</strong>
+   Once you're <code>td</code>, look at what you're allowed to run as root
+   (<code>sudo -l</code> is your friend). One of those binaries can do more than its job.
+   GTFOBins exists for a reason. Read <code>/root/root.txt</code>.</p>
+</li>
+<li>
+<p><strong>Service — <code>td-service</code> (unauthenticated Redis → flag).</strong>
+   The Redis instance never asked for a password. Connect and look around
+   (<code>redis-cli -h 127.0.0.1</code>). On a real target this same mistake becomes RCE —
+   this box just hands you the flag so you learn the enumeration.</p>
+</li>
+</ol>
+<h3>Grade yourself</h3>
+<pre><code class="language-bash">python3 grade.py THD{your_captured_flag}      # submit as you go
+python3 grade.py                               # show progress
+</code></pre>
+<p><code>3/3</code> and the range is cleared.</p>
+<hr>
+<h2>What this is (and isn't)</h2>
+<ul>
+<li><strong>Is:</strong> a tiny, honest, reproducible range to drill the kill chain end to end —
+  the kind of always-solvable target that gives a real growth signal (unlike a
+  fixed CTF you solve once).</li>
+<li><strong>Isn't:</strong> a sprawling 50-box platform. It's deliberately small and clean. The
+  <strong>Advanced Pack</strong> on Patreon is where the depth lives — a full <strong>Active
+  Directory</strong> attack path (AS-REP roasting, Kerberoasting, DCSync), chained
+  multi-host privilege escalation, and boxes with no off-the-shelf exploit that
+  push you to build your own.</li>
+</ul>
+<hr>
+<h2>Advanced Pack (Patreon)</h2>
+<p>The premium tier adds:
+- <strong>AD kill-chain lab</strong> — a Samba-backed domain: enumerate → AS-REP → Kerberoast → DCSync → domain admin.
+- <strong>Chained privesc</strong> — multi-stage boxes where root on one is only the pivot to the next.
+- <strong>Custom-exploit boxes</strong> — vulnerable services with no public exploit; you write the PoC.
+- Full walkthroughs + a grading rubric for the whole chain.</p>
+<p>→ <strong><a href="https://www.patreon.com/warboy176">patreon.com/warboy176</a></strong></p>
+<hr>
+<h2>License</h2>
+<p>MIT — see <a href="https://github.com/warboy176/thunderdome/blob/main/LICENSE">LICENSE</a>. Use it, fork it, build your own boxes on top of it.</p>
+</article>
+</main>
+<footer><a href="https://github.com/warboy176/thunderdome">warboy176/thunderdome on GitHub</a>&middot;<a href="https://warboy176.github.io/">All projects</a>&middot;<a href="https://github.com/warboy176">GitHub profile</a></footer>
+</body>
+</html>
